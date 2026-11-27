@@ -1,6 +1,9 @@
 /** Основна адреса сайту (без слеша в кінці) — для sitemap, robots і canonical */
 export const SITE_URL = "https://www.zvaryuvalni-gazy.com.ua";
 
+/** Ідентифікатор Google Analytics 4 (G-XXXXXXXXXX). Порожній — аналітика вимкнена. */
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-6W80C19DYL";
+
 export const COMPANY = {
   name: "Зварювальні Гази",
   slogan: "Промислові гази та устаткування",
