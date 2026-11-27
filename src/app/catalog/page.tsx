@@ -6,7 +6,7 @@ import { ProductTable } from "@/components/ProductTable";
 import { categoryName, isCategoryId } from "@/lib/categories";
 import { getProducts } from "@/lib/products";
 
-export const metadata: Metadata = { title: "Каталог" };
+export const metadata: Metadata = { title: "Каталог", alternates: { canonical: "/catalog" } };
 
 type Props = { searchParams: Promise<{ category?: string; q?: string }> };
 

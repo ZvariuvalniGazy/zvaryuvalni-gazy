@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { CategoryCards } from "@/components/CategoryCards";
 import { ContactBar } from "@/components/ContactBar";
@@ -6,6 +7,8 @@ import { ShieldIcon } from "@/components/icons";
 import { getProducts } from "@/lib/products";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   const products = await getProducts();

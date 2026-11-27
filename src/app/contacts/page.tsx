@@ -5,6 +5,7 @@ import { ClockIcon, MailIcon, PinIcon, UserIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Контакти",
+  alternates: { canonical: "/contacts" },
   description: "Адреса, телефони та керівництво кооперативу «Зварювальні Гази», м. Харків, Лікарський в'їзд, 3.",
 };
 
