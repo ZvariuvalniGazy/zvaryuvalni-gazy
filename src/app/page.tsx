@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CategoryCards } from "@/components/CategoryCards";
 import { ContactBar } from "@/components/ContactBar";
+import { GasLinks } from "@/components/GasLinks";
 import { ProductTable } from "@/components/ProductTable";
 import { ShieldIcon } from "@/components/icons";
 import { getProducts } from "@/lib/products";
@@ -47,6 +48,10 @@ export default async function HomePage() {
         <Link href="/catalog" className="mx-auto mt-3.5 block w-fit text-sm font-semibold text-brand hover:underline">
           Переглянути весь каталог →
         </Link>
+
+        <div className="mt-6">
+          <GasLinks />
+        </div>
 
         <div className="mt-6">
           <ContactBar />
