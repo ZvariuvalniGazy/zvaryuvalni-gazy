@@ -84,7 +84,7 @@ export default async function GasPage({ params }: Props) {
           <h2 className="mb-3 text-lg font-extrabold">Що ми пропонуємо</h2>
           <ul className="list-disc space-y-1.5 pl-5 text-[15px]">
             <li>
-              <b>Продаж</b> — {gas.name.toLowerCase()} у балонах
+              <b>Продаж</b> — {gas.slug === "helii" ? "гелій" : gas.name.toLowerCase()} у балонах
             </li>
             <li>
               <b>Заправка</b> ваших балонів
@@ -98,6 +98,17 @@ export default async function GasPage({ params }: Props) {
           </ul>
         </section>
       </div>
+
+      {gas.extra && (
+        <section className="mt-5 rounded-xl border border-brand bg-brand-soft p-5">
+          <h2 className="mb-3 text-lg font-extrabold">{gas.extra.title}</h2>
+          <ul className="list-disc space-y-1.5 pl-5 text-[15px]">
+            {gas.extra.items.map((i) => (
+              <li key={i}>{i}</li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-8">
         <h2 className="mb-4 text-xl font-extrabold">Часті запитання</h2>
