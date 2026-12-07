@@ -155,6 +155,7 @@ button{cursor:pointer}
 .saved .t{flex:1}.saved small{display:block;color:var(--mute);font-size:13px}
 .saved .btn{min-height:40px;padding:0 12px}
 .leaflet-container{font:inherit;background:var(--card)}
+#map.night .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
 .pin{width:32px;height:32px;border-radius:10px;background:var(--sign);color:#fff;font:800 15px/32px Manrope,system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 3px 10px #0006}
 .pin.home{background:var(--home)}.pin.fin{background:#14171a}
 .pop button{display:block;width:100%;margin-top:6px;min-height:40px;border-radius:10px;border:0;background:var(--sign);color:#fff;font-weight:700;padding:0 12px}
@@ -191,7 +192,7 @@ const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(pre
 /* ---------- карта ---------- */
 const map=L.map('map',{zoomControl:true}).setView([49.9935,36.2304],12);
 let tiles=null;
-const setTiles=()=>{if(tiles)map.removeLayer(tiles);tiles=L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(isDark()?'dark_all':'rastertiles/voyager')+'/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap, © CARTO'}).addTo(map)};
+const setTiles=()=>{if(tiles)map.removeLayer(tiles);tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);document.getElementById('map').classList.toggle('night',isDark())};
 setTiles();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!root.dataset.theme)setTiles()});
 $('themeBtn').onclick=()=>{theme=isDark()?'light':'dark';root.dataset.theme=theme;store.set('rp.theme',theme);setTiles()};
