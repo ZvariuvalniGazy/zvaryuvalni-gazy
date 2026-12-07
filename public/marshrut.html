@@ -242,10 +242,10 @@ function attachSearch(input,box,onPick){
       ctrl=new AbortController();show('<div class="msg">Ищу…</div>');
       try{
         const c=map.getCenter();
-        const res=await fetch(PHOTON+'/api/?q='+encodeURIComponent(q)+'&limit=6&lat='+c.lat.toFixed(4)+'&lon='+c.lng.toFixed(4),{signal:ctrl.signal});
+        const res=await fetch(PHOTON+'/api/?q='+encodeURIComponent(q)+'&limit=10&bbox=22.1,44.3,40.3,52.4&location_bias_scale=0.5&zoom=12&lat='+c.lat.toFixed(4)+'&lon='+c.lng.toFixed(4),{signal:ctrl.signal});
         if(!res.ok)throw new Error('HTTP '+res.status);
         const js=await res.json();
-        items=(js.features||[]).map(f=>{const l=photonLabel(f);return{name:l.main,sub:l.sub,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]}});
+        items=(js.features||[]).filter(f=>(f.properties.countrycode||'UA').toUpperCase()==='UA').slice(0,6).map(f=>{const l=photonLabel(f);return{name:l.main,sub:l.sub,lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0]}});
         if(!items.length){show('<div class="msg">Ничего не найдено. Попробуйте «улица, дом, город» или поставьте точку на карте.</div>');return}
         show(items.map((it,i)=>'<button data-i="'+i+'"><b>'+esc(it.name)+'</b><small>'+esc(it.sub||'')+'</small></button>').join(''));
       }catch(e){if(e.name!=='AbortError')show('<div class="msg">Поиск недоступен — проверьте интернет.</div>')}
@@ -265,7 +265,11 @@ async function reverseName(lat,lon){
 const ico={up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15l6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
 
 /* ---------- изменение данных ---------- */
-function changed(fit){S.result=null;persist();render();drawMap(fit)}
+function km(a,b){const r=Math.PI/180,x=(b.lon-a.lon)*r*Math.cos((a.lat+b.lat)*r/2),y=(b.lat-a.lat)*r;return Math.hypot(x,y)*6371}
+function farCheck(){const all=[S.start,...S.stops,S.round?null:S.finish].filter(Boolean);if(all.length<2)return '';
+  const base=S.start||all[0],far=all.filter(p=>km(base,p)>150);
+  return far.length?'Внимание: «'+far[0].name+'» дальше 150 км от офиса. Возможно, выбран не тот город — удалите точку и выберите адрес с «Харків».':''}
+function changed(fit){S.result=null;persist();render();drawMap(fit);const w=farCheck();setStatus(w,!!w)}
 attachSearch($('startIn'),$('startSug'),p=>{S.start=p;changed(true)});
 attachSearch($('finIn'),$('finSug'),p=>{S.finish=p;changed(true)});
 attachSearch($('addIn'),$('addSug'),p=>{S.stops.push(p);changed(true)});
@@ -456,7 +460,7 @@ function render(){
   $('gmaps').innerHTML=links.map((l,i)=>'<a class="btn pri" href="'+esc(l.url)+'" target="_blank" rel="noopener">Открыть в Google Maps'+(links.length>1?' — часть '+(i+1)+' из '+links.length:'')+'</a>').join('');
 }
 
-render();renderSaved();drawMap(true);
+render();renderSaved();drawMap(true);{const w=farCheck();if(w)setStatus(w,true)}
 }
 </script>
 </body>
